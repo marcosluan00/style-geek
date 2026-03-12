@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #B91C1C;
+  --color-primary-hover: #9B111E;
+  --color-bg-main: #0A0A0A;
+  --color-text-main: #F3F4F6;
+  --color-bg-card: #121212;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-main font-sans antialiased selection:bg-primary/30 selection:text-white;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-[1200px] mx-auto px-6 py-20;
+  }
+
+  .card-soft {
+    @apply bg-bg-card border border-white/5 shadow-2xl rounded-2xl p-8 transition-all duration-300 hover:border-primary/20 hover:shadow-primary/5;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-xl font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(185,28,28,0.2)];
+  }
+
+  .btn-secondary {
+    @apply border border-white/10 hover:bg-white/5 text-text-main px-8 py-4 rounded-xl font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl;
+  }
+}
